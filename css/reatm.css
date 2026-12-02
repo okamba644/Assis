@@ -916,6 +916,7 @@ footer .wrap{position:relative;z-index:2}
   .ucard-media{height:220px}
   .f-cols{grid-template-columns:1fr;gap:30px;padding:36px 0 32px}
   .f-bottom{justify-content:center;text-align:center;flex-direction:column-reverse;gap:16px}
+  .f-bottom .to-top{display:none}
   .instruments{gap:16px}
   .inst{flex:1 1 calc(33.333% - 16px)}
   .mission-items{grid-template-columns:1fr}
