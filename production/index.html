@@ -444,6 +444,7 @@ html[data-theme="dark"] .pr-kitchen .pcard .tagline{color:#FACC15}
       else if(k===(i+1)%L)c.classList.add('is-next');
       else if(L>4 && k===(i-2+L)%L)c.classList.add('is-far-prev');
       else if(L>4 && k===(i+2)%L)c.classList.add('is-far-next');
+      else if(L===4 && k===(i+2)%L)c.classList.add(i%2===0?'is-far-next':'is-far-prev');
     });
     dots.forEach(function(d,k){d.classList.toggle('is-on',k===i);});
   }
