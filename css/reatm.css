@@ -858,13 +858,6 @@ footer .wrap{position:relative;z-index:2}
 .f-bottom-links{display:flex;flex-wrap:wrap;gap:18px}
 .f-bottom-links a{transition:color .28s ease}
 .f-bottom-links a:hover{color:var(--yellow)}
-.to-top{
-  width:42px;height:42px;border-radius:14px;display:grid;place-items:center;cursor:pointer;
-  background:var(--red);color:#fff;border:none;font-size:14px;
-  transition:transform .35s cubic-bezier(.2,.8,.3,1),background-color .3s ease,box-shadow .3s ease;
-}
-.to-top:hover{transform:translateY(-5px);box-shadow:0 14px 26px rgba(225,27,34,.4)}
-
 /* bouton flottant retour en haut */
 .fab{
   position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;
@@ -916,7 +909,6 @@ footer .wrap{position:relative;z-index:2}
   .ucard-media{height:220px}
   .f-cols{grid-template-columns:1fr;gap:30px;padding:36px 0 32px}
   .f-bottom{justify-content:center;text-align:center;flex-direction:column-reverse;gap:16px}
-  .f-bottom .to-top{display:none}
   .instruments{gap:16px}
   .inst{flex:1 1 calc(33.333% - 16px)}
   .mission-items{grid-template-columns:1fr}
@@ -1306,9 +1298,7 @@ body[data-entity="academy"] .f-tinted .f-form .btn-red{color:#fff}
 .f-tinted .f-form .btn-red:hover{background:var(--facc-2);box-shadow:0 14px 28px var(--facc-soft)}
 .f-tinted .f-note i{color:var(--facc)}
 
-/* retour en haut, dans le pied de page et en flottant */
-.f-tinted .to-top{background:var(--facc);color:#050505}
-body[data-entity="academy"] .f-tinted .to-top{color:#fff}
+/* retour en haut, flottant */
 .f-tinted .f-bottom-links a:hover{color:var(--facc)}
 body[data-entity="academy"] .fab,
 body[data-entity="production"] .fab,
