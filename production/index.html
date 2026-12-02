@@ -53,26 +53,49 @@ html[data-theme="dark"] .prog-vue{box-shadow:0 26px 60px rgba(0,0,0,.6)}
 .prog-vue img{display:block;width:100%;height:auto;transition:transform 1s cubic-bezier(.16,1,.3,1)}
 .prog-vue:hover img{transform:scale(1.03)}
 
-/* ===== Les affiches d'Instants de Prières, en cartes qui circulent ===== */
-.ipc-sec{padding-top:6px}
-.ipc{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 0 6px}
-.ipc-stage{position:relative;width:100%;max-width:620px;aspect-ratio:4/3.1;perspective:1400px}
-.ipc-card{position:absolute;top:50%;left:50%;width:62%;aspect-ratio:4/5;border-radius:18px;overflow:hidden;
-  box-shadow:0 20px 44px rgba(0,0,0,.3);background:#0a0a0a;cursor:pointer;
-  transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .7s ease,box-shadow .7s ease;
-  transform:translate(-50%,-50%) translateX(0) scale(.55) rotateY(0deg);opacity:0;z-index:1;pointer-events:none}
-.ipc-card img{display:block;width:100%;height:100%;object-fit:contain}
-.ipc-card.is-center{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) translateX(0) scale(1) rotateY(0deg);z-index:4;box-shadow:0 30px 60px rgba(0,0,0,.4)}
-.ipc-card.is-prev{opacity:.65;pointer-events:auto;transform:translate(-50%,-50%) translateX(-78%) scale(.8) rotateY(26deg);z-index:3}
-.ipc-card.is-next{opacity:.65;pointer-events:auto;transform:translate(-50%,-50%) translateX(78%) scale(.8) rotateY(-26deg);z-index:3}
-.ipc-card.is-far-prev{opacity:.3;transform:translate(-50%,-50%) translateX(-128%) scale(.62) rotateY(32deg);z-index:2}
-.ipc-card.is-far-next{opacity:.3;transform:translate(-50%,-50%) translateX(128%) scale(.62) rotateY(-32deg);z-index:2}
-.ipc-nav{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);
-  background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;
-  transition:background .3s ease,transform .3s ease}
-.ipc-nav:hover{background:var(--red);color:#fff;transform:scale(1.08)}
-.ipc-nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.3}
-@media(max-width:620px){.ipc{gap:4px}.ipc-stage{max-width:300px}}
+/* ===== Les affiches d'Instants de Prières, carrousel 3D circulaire ===== */
+.ipc-sec{padding:54px 0;background:#0b0b0d;
+  background-image:radial-gradient(ellipse at 50% 30%,rgba(212,175,85,.08),transparent 60%)}
+.ipc-sec .wrap{max-width:1180px}
+.ipc-head{text-align:center;margin:0 0 28px}
+.ipc-head h2{color:#fff;font-size:clamp(22px,3vw,32px);margin:0 0 8px}
+.ipc-head p{color:rgba(255,255,255,.55);margin:0;font-size:15px}
+.ipc{position:relative;display:flex;align-items:center;justify-content:center;gap:30px;padding:10px 0 6px}
+.ipc-stage{position:relative;width:100%;max-width:980px;aspect-ratio:16/9.2;perspective:2200px;perspective-origin:50% 50%}
+.ipc-card{position:absolute;top:50%;left:50%;width:30%;aspect-ratio:4/5;border-radius:16px;overflow:hidden;
+  box-shadow:0 25px 60px rgba(0,0,0,.55);background:#0a0a0a;cursor:pointer;
+  transition:transform .9s cubic-bezier(.19,1,.22,1),opacity .8s ease,box-shadow .8s ease,filter .8s ease;
+  transform:translate(-50%,-50%) translateX(0) scale(.4) rotateY(0deg);opacity:0;z-index:1;pointer-events:none;
+  filter:brightness(.55) saturate(.7)}
+.ipc-card img{display:block;width:100%;height:100%;object-fit:contain;background:#0a0a0a}
+.ipc-card.is-center{opacity:1;pointer-events:auto;filter:none;
+  transform:translate(-50%,-50%) translateX(0) scale(1) rotateY(0deg);z-index:5;
+  box-shadow:0 35px 80px rgba(0,0,0,.6),0 0 0 1px rgba(212,175,85,.25)}
+.ipc-card.is-prev{opacity:.85;pointer-events:auto;filter:brightness(.7) saturate(.85);
+  transform:translate(-50%,-50%) translateX(-104%) scale(.76) rotateY(32deg);z-index:4}
+.ipc-card.is-next{opacity:.85;pointer-events:auto;filter:brightness(.7) saturate(.85);
+  transform:translate(-50%,-50%) translateX(104%) scale(.76) rotateY(-32deg);z-index:4}
+.ipc-card.is-far-prev{opacity:.4;transform:translate(-50%,-50%) translateX(-172%) scale(.52) rotateY(44deg);z-index:2}
+.ipc-card.is-far-next{opacity:.4;transform:translate(-50%,-50%) translateX(172%) scale(.52) rotateY(-44deg);z-index:2}
+.ipc-nav{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(212,175,85,.35);
+  background:rgba(255,255,255,.04);color:#e9d9b0;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:background .3s ease,transform .3s ease,border-color .3s ease;backdrop-filter:blur(6px)}
+.ipc-nav:hover{background:#d4af55;border-color:#d4af55;color:#0b0b0d;transform:scale(1.1)}
+.ipc-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
+.ipc-dots{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:26px}
+.ipc-dot{width:8px;height:8px;border-radius:50%;border:none;padding:0;background:rgba(255,255,255,.22);cursor:pointer;
+  transition:background .35s ease,transform .35s ease,width .35s ease}
+.ipc-dot:hover{background:rgba(255,255,255,.4)}
+.ipc-dot.is-on{width:26px;border-radius:5px;background:#d4af55}
+@media(max-width:860px){.ipc-stage{max-width:620px;aspect-ratio:16/11}.ipc-card{width:40%}
+  .ipc-card.is-prev{transform:translate(-50%,-50%) translateX(-92%) scale(.68) rotateY(30deg)}
+  .ipc-card.is-next{transform:translate(-50%,-50%) translateX(92%) scale(.68) rotateY(-30deg)}
+  .ipc-card.is-far-prev{transform:translate(-50%,-50%) translateX(-148%) scale(.46) rotateY(40deg)}
+  .ipc-card.is-far-next{transform:translate(-50%,-50%) translateX(148%) scale(.46) rotateY(-40deg)}}
+@media(max-width:620px){.ipc{gap:8px}.ipc-stage{max-width:320px;aspect-ratio:4/5.4}.ipc-card{width:58%}
+  .ipc-card.is-far-prev,.ipc-card.is-far-next{opacity:0}
+  .ipc-card.is-prev{transform:translate(-50%,-50%) translateX(-78%) scale(.72) rotateY(28deg)}
+  .ipc-card.is-next{transform:translate(-50%,-50%) translateX(78%) scale(.72) rotateY(-28deg)}}
 
 /* ===== Aperçu en images de nos précédentes sessions : mur défilant =====
    Pensé pour une centaine de photos sans plan de grille à refaire à
@@ -267,6 +290,10 @@ html[data-theme="dark"] .pr-kitchen .pcard .tagline{color:#FACC15}
 
 <section class="sec ipc-sec">
 <div class="wrap">
+<div class="ipc-head reveal">
+<h2>Nos affiches, en un tour</h2>
+<p>Quelques visuels d'Instants de Prières, à parcourir.</p>
+</div>
 <div class="ipc reveal reveal-zoom" id="ipc" role="group" aria-label="Les affiches d'Instants de Prières">
 <button class="ipc-nav ipc-prev" id="ipcPrev" type="button" aria-label="Affiche précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="ipc-stage" id="ipcStage">
@@ -277,6 +304,7 @@ html[data-theme="dark"] .pr-kitchen .pcard .tagline{color:#FACC15}
 </div>
 <button class="ipc-nav ipc-next" id="ipcNext" type="button" aria-label="Affiche suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
+<div class="ipc-dots" id="ipcDots" role="tablist" aria-label="Aller à une affiche"></div>
 </div>
 </section>
 
@@ -395,6 +423,17 @@ html[data-theme="dark"] .pr-kitchen .pcard .tagline{color:#FACC15}
   if(cards.length<2)return;
   var i=0, minuteur=null;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dotsWrap=document.getElementById('ipcDots');
+  var dots=[];
+  if(dotsWrap){
+    cards.forEach(function(c,k){
+      var d=document.createElement('button');
+      d.type='button';d.className='ipc-dot';
+      d.setAttribute('aria-label','Affiche '+(k+1));
+      d.addEventListener('click',function(){montre(k);relance();});
+      dotsWrap.appendChild(d);dots.push(d);
+    });
+  }
   function montre(n){
     i=(n+cards.length)%cards.length;
     var L=cards.length;
@@ -406,6 +445,7 @@ html[data-theme="dark"] .pr-kitchen .pcard .tagline{color:#FACC15}
       else if(L>4 && k===(i-2+L)%L)c.classList.add('is-far-prev');
       else if(L>4 && k===(i+2)%L)c.classList.add('is-far-next');
     });
+    dots.forEach(function(d,k){d.classList.toggle('is-on',k===i);});
   }
   function relance(){
     if(reduce)return;
