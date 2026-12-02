@@ -190,6 +190,14 @@ html[data-theme="dark"] body[data-entity] .mnav-list a.active{color:var(--acc)}
 @keyframes shine{to{left:130%}}
 .btn-red{background:var(--red);color:#fff;padding:12px 22px;font-size:13.5px}
 .btn-red:hover{background:var(--red-dark);transform:translateY(-3px);box-shadow:0 14px 28px rgba(225,27,34,.35)}
+.hdr-cta{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:9px;
+  border:1.5px solid var(--red);background:transparent;color:var(--red);
+  font-family:'Poppins',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.2px;
+  cursor:pointer;white-space:nowrap;
+  transition:background-color .3s ease,color .3s ease,border-color .3s ease,transform .2s ease}
+.hdr-cta i{font-size:10.5px;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.hdr-cta:hover{background:var(--red);color:#fff;transform:translateY(-2px)}
+.hdr-cta:hover i{transform:translateX(3px)}
 .btn-yellow{background:var(--yellow);color:#111;padding:13px 24px;font-size:14px}
 .btn-yellow:hover{background:#e0a505;transform:translateY(-3px);box-shadow:0 14px 28px rgba(245,182,13,.38)}
 #themeToggle .ic{transition:transform .55s cubic-bezier(.2,.8,.3,1),opacity .3s ease}
