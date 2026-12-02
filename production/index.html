@@ -56,17 +56,17 @@ html[data-theme="dark"] .prog-vue{box-shadow:0 26px 60px rgba(0,0,0,.6)}
 /* ===== Les affiches d'Instants de Prières, en cartes qui circulent ===== */
 .ipc-sec{padding-top:6px}
 .ipc{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 0 6px}
-.ipc-stage{position:relative;width:100%;max-width:620px;aspect-ratio:1080/1350;perspective:1400px}
-.ipc-card{position:absolute;inset:0;margin:auto;width:46%;border-radius:18px;overflow:hidden;
+.ipc-stage{position:relative;width:100%;max-width:620px;aspect-ratio:4/3.1;perspective:1400px}
+.ipc-card{position:absolute;top:50%;left:50%;width:62%;aspect-ratio:4/5;border-radius:18px;overflow:hidden;
   box-shadow:0 20px 44px rgba(0,0,0,.3);background:#0a0a0a;cursor:pointer;
   transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .7s ease,box-shadow .7s ease;
-  transform:translateX(0) scale(.55) rotateY(0deg);opacity:0;z-index:1;pointer-events:none}
-.ipc-card img{display:block;width:100%;height:100%;object-fit:cover}
-.ipc-card.is-center{opacity:1;pointer-events:auto;transform:translateX(0) scale(1) rotateY(0deg);z-index:4;box-shadow:0 30px 60px rgba(0,0,0,.4)}
-.ipc-card.is-prev{opacity:.65;pointer-events:auto;transform:translateX(-78%) scale(.8) rotateY(26deg);z-index:3}
-.ipc-card.is-next{opacity:.65;pointer-events:auto;transform:translateX(78%) scale(.8) rotateY(-26deg);z-index:3}
-.ipc-card.is-far-prev{opacity:.3;transform:translateX(-128%) scale(.62) rotateY(32deg);z-index:2}
-.ipc-card.is-far-next{opacity:.3;transform:translateX(128%) scale(.62) rotateY(-32deg);z-index:2}
+  transform:translate(-50%,-50%) translateX(0) scale(.55) rotateY(0deg);opacity:0;z-index:1;pointer-events:none}
+.ipc-card img{display:block;width:100%;height:100%;object-fit:contain}
+.ipc-card.is-center{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) translateX(0) scale(1) rotateY(0deg);z-index:4;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.ipc-card.is-prev{opacity:.65;pointer-events:auto;transform:translate(-50%,-50%) translateX(-78%) scale(.8) rotateY(26deg);z-index:3}
+.ipc-card.is-next{opacity:.65;pointer-events:auto;transform:translate(-50%,-50%) translateX(78%) scale(.8) rotateY(-26deg);z-index:3}
+.ipc-card.is-far-prev{opacity:.3;transform:translate(-50%,-50%) translateX(-128%) scale(.62) rotateY(32deg);z-index:2}
+.ipc-card.is-far-next{opacity:.3;transform:translate(-50%,-50%) translateX(128%) scale(.62) rotateY(-32deg);z-index:2}
 .ipc-nav{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);
   background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;
   transition:background .3s ease,transform .3s ease}
