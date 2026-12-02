@@ -53,18 +53,37 @@ html[data-theme="dark"] .prog-vue{box-shadow:0 26px 60px rgba(0,0,0,.6)}
 .prog-vue img{display:block;width:100%;height:auto;transition:transform 1s cubic-bezier(.16,1,.3,1)}
 .prog-vue:hover img{transform:scale(1.03)}
 
+/* ===== Les affiches d'Instants de Prières, en cartes qui circulent ===== */
+.ipc-sec{padding-top:6px}
+.ipc{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 0 6px}
+.ipc-stage{position:relative;width:100%;max-width:380px;aspect-ratio:1080/1350;perspective:1400px}
+.ipc-card{position:absolute;inset:0;margin:auto;width:72%;border-radius:18px;overflow:hidden;
+  box-shadow:0 20px 44px rgba(0,0,0,.3);background:#0a0a0a;cursor:pointer;
+  transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .6s ease,box-shadow .6s ease;
+  transform:translateX(0) scale(.7) rotateY(0deg);opacity:0;z-index:1}
+.ipc-card img{display:block;width:100%;height:100%;object-fit:cover}
+.ipc-card.is-center{opacity:1;transform:translateX(0) scale(1) rotateY(0deg);z-index:3;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.ipc-card.is-prev{opacity:.55;transform:translateX(-62%) scale(.78) rotateY(22deg);z-index:2}
+.ipc-card.is-next{opacity:.55;transform:translateX(62%) scale(.78) rotateY(-22deg);z-index:2}
+.ipc-nav{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);
+  background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:background .3s ease,transform .3s ease}
+.ipc-nav:hover{background:var(--red);color:#fff;transform:scale(1.08)}
+.ipc-nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.3}
+@media(max-width:500px){.ipc{gap:4px}.ipc-stage{max-width:260px}}
+
 /* ===== Aperçu en images de nos précédentes sessions : bento mural ===== */
-.ip-gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:120px;gap:clamp(10px,1.4vw,18px)}
-.ip-gal-item{position:relative;border-radius:20px;overflow:hidden;cursor:zoom-in;grid-row:span 2;
+.ip-gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:64px;gap:clamp(8px,1.1vw,14px);max-width:860px}
+.ip-gal-item{position:relative;border-radius:14px;overflow:hidden;cursor:zoom-in;grid-row:span 2;
   display:block;width:100%;height:100%;border:none;padding:0;margin:0;background:#0a0a0a;
-  box-shadow:0 14px 30px rgba(0,0,0,.18);
+  box-shadow:0 10px 22px rgba(0,0,0,.18);
   transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s ease,z-index 0s}
-.ip-gal-item:nth-child(6n+1){grid-column:span 4;grid-row:span 4}
+.ip-gal-item:nth-child(6n+1){grid-column:span 4;grid-row:span 3}
 .ip-gal-item:nth-child(6n+2){grid-column:span 2;grid-row:span 2}
-.ip-gal-item:nth-child(6n+3){grid-column:span 2;grid-row:span 4}
+.ip-gal-item:nth-child(6n+3){grid-column:span 2;grid-row:span 3}
 .ip-gal-item:nth-child(6n+4){grid-column:span 2;grid-row:span 2}
-.ip-gal-item:nth-child(6n+5){grid-column:span 2;grid-row:span 3}
-.ip-gal-item:nth-child(6n){grid-column:span 2;grid-row:span 3}
+.ip-gal-item:nth-child(6n+5){grid-column:span 2;grid-row:span 2}
+.ip-gal-item:nth-child(6n){grid-column:span 2;grid-row:span 2}
 .ip-gal-item img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;
   filter:grayscale(.55) contrast(1.05);
   transition:transform 1.1s cubic-bezier(.16,1,.3,1),filter .7s ease}
@@ -77,8 +96,8 @@ html[data-theme="dark"] .prog-vue{box-shadow:0 26px 60px rgba(0,0,0,.6)}
 .ip-gal-item:hover::before{opacity:0}
 .ip-gal-item:hover::after{opacity:1}
 @media(max-width:980px){
-  .ip-gal{grid-template-columns:repeat(4,1fr);grid-auto-rows:110px}
-  .ip-gal-item:nth-child(6n+1){grid-column:span 4;grid-row:span 3}
+  .ip-gal{grid-template-columns:repeat(4,1fr);grid-auto-rows:70px}
+  .ip-gal-item:nth-child(6n+1){grid-column:span 4;grid-row:span 2}
   .ip-gal-item:nth-child(6n+2){grid-column:span 2}
   .ip-gal-item:nth-child(6n+3){grid-column:span 2}
   .ip-gal-item:nth-child(6n+4){grid-column:span 2}
@@ -86,7 +105,7 @@ html[data-theme="dark"] .prog-vue{box-shadow:0 26px 60px rgba(0,0,0,.6)}
   .ip-gal-item:nth-child(6n){grid-column:span 2}
 }
 @media(max-width:620px){
-  .ip-gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+  .ip-gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:110px}
   .ip-gal-item,.ip-gal-item:nth-child(6n+1),.ip-gal-item:nth-child(6n+2),.ip-gal-item:nth-child(6n+3),
   .ip-gal-item:nth-child(6n+4),.ip-gal-item:nth-child(6n+5),.ip-gal-item:nth-child(6n){grid-column:span 1;grid-row:span 2}
 }
@@ -252,6 +271,20 @@ html[data-theme="dark"] .pr-kitchen .pcard .tagline{color:#FACC15}
 </div>
 </section>
 
+<section class="sec ipc-sec">
+<div class="wrap">
+<div class="ipc reveal reveal-zoom" id="ipc" role="group" aria-label="Les affiches d'Instants de Prières">
+<button class="ipc-nav ipc-prev" id="ipcPrev" type="button" aria-label="Affiche précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="ipc-stage" id="ipcStage">
+<article class="ipc-card" data-i="0"><img src="../assets/ip-affiches/ip-aff-1.webp" alt="Affiche Instants de Prières — Éphésiens 6.18" loading="lazy"/></article>
+<article class="ipc-card" data-i="1"><img src="../assets/ip-affiches/ip-aff-2.webp" alt="Affiche Instants de Prières — Adoration, Contemplation, Intercession" loading="lazy"/></article>
+<article class="ipc-card" data-i="2"><img src="../assets/ip-affiches/ip-aff-3.webp" alt="Affiche Instants de Prières — Matthieu 21.22" loading="lazy"/></article>
+</div>
+<button class="ipc-nav ipc-next" id="ipcNext" type="button" aria-label="Affiche suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+</div>
+</section>
+
 <section class="sec" style="background:var(--bg-alt)">
 <div class="wrap">
 <div class="sec-head reveal reveal-x"><span class="sec-num">02</span><div><h2 class="sec-title">Aperçu en images de nos précédentes sessions</h2><p class="sec-lead">Des instants pris sur le vif, pour donner une idée de l'ambiance avant d'y être.</p></div></div>
@@ -359,6 +392,40 @@ html[data-theme="dark"] .pr-kitchen .pcard .tagline{color:#FACC15}
   setTimeout(function(){el.classList.add('in');},420);
 })();
 
+/* ---------- Les affiches d'Instants de Prières, en cartes qui circulent ---------- */
+(function(){
+  var ipc=document.getElementById('ipc');
+  if(!ipc)return;
+  var cards=[].slice.call(ipc.querySelectorAll('.ipc-card'));
+  if(cards.length<2)return;
+  var i=0, minuteur=null;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function montre(n){
+    i=(n+cards.length)%cards.length;
+    cards.forEach(function(c,k){
+      c.classList.remove('is-center','is-prev','is-next');
+      if(k===i)c.classList.add('is-center');
+      else if(k===(i-1+cards.length)%cards.length)c.classList.add('is-prev');
+      else if(k===(i+1)%cards.length)c.classList.add('is-next');
+    });
+  }
+  function relance(){
+    if(reduce)return;
+    if(minuteur)clearInterval(minuteur);
+    minuteur=setInterval(function(){montre(i+1);},4500);
+  }
+  document.getElementById('ipcPrev').addEventListener('click',function(){montre(i-1);relance();});
+  document.getElementById('ipcNext').addEventListener('click',function(){montre(i+1);relance();});
+  cards.forEach(function(c){
+    c.addEventListener('click',function(){
+      var k=parseInt(c.getAttribute('data-i'),10);
+      if(c.classList.contains('is-prev'))montre(i-1);
+      else if(c.classList.contains('is-next'))montre(i+1);
+    });
+  });
+  montre(0);
+  relance();
+})();
 </script>
 </body>
 </html>
