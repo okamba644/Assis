@@ -673,9 +673,9 @@ html[data-theme="dark"] .mission .brush2{background:linear-gradient(90deg,var(--
 .mi .mic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;margin-bottom:16px;
   font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;letter-spacing:-1px;
   transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .4s ease}
-.mi .mic.ci-red{box-shadow:0 10px 24px rgba(225,27,34,.26)}
+.mi .mic.ci-red{background:var(--red);box-shadow:0 10px 24px rgba(225,27,34,.26)}
 .mz-five{color:var(--red);font-weight:800}
-.mi .mic.ci-yellow{box-shadow:0 10px 24px rgba(245,182,13,.26)}
+.mi .mic.ci-yellow{background:var(--yellow);box-shadow:0 10px 24px rgba(245,182,13,.26)}
 html[data-theme="dark"] .mi .mic{box-shadow:none}
 .mi strong{display:block;color:var(--text);font-size:15px;font-weight:700;margin-bottom:5px;letter-spacing:-.2px}
 .mi em{display:block;font-style:normal;font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--red);margin-bottom:9px}
