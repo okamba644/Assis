@@ -20,8 +20,8 @@
     apply(verrou);
     if(btn&&btn.parentNode)btn.parentNode.removeChild(btn);
   }else{
-    var saved='light';
-    try{saved=localStorage.getItem('reatm-theme')||'light';}catch(e){}
+    var saved=root.getAttribute('data-theme')||'light';
+    try{var ls=localStorage.getItem('reatm-theme');if(ls)saved=ls;}catch(e){}
     apply(saved);
     btn.addEventListener('click',function(){
       var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
